@@ -1,0 +1,1 @@
+const assert = require('node:assert/strict'); const fs = require('node:fs'); require('node:test')('exact source', () => assert.equal(fs.readFileSync('verification-input.txt','utf8').trim(), 'verified fixture'));

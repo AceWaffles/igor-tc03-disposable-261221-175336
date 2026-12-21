@@ -1,0 +1,17 @@
+name: TC03 disposable check
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: TC03 exact candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check synthetic input at the event SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          input="$(curl --fail --silent --show-error "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/verification-input.txt")"
+          test "$input" = "verified fixture"
